@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portafolio de Ejercicios y Proyecto Final (Generador de Memes) de Axel Kristoff Vargas Ortiz.">
+    <meta name="author" content="Axel Kristoff Vargas Ortiz">
+    <title>Portafolio - Ejercicios Resueltos</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', sans-serif; background: #f4f6f9; color: #333; line-height: 1.6; }
+        header { background: linear-gradient(135deg, #004d40, #00796b); color: white; text-align: center; padding: 2rem; }
+        header h1 { font-size: 2.2rem; }
+        header p { font-size: 1.1rem; opacity: 0.9; }
+        nav { background: #00695c; padding: 1rem; position: sticky; top: 0; z-index: 100; }
+        nav ul { display: flex; justify-content: center; flex-wrap: wrap; gap: 1.5rem; list-style: none; }
+        nav a { color: white; text-decoration: none; font-weight: 600; padding: 0.5rem 1rem; border-radius: 5px; transition: background 0.3s; }
+        nav a:hover { background: #00796b; }
+        .container { max-width: 1200px; margin: 2rem auto; padding: 0 1rem; }
+        .section { background: white; margin-bottom: 2rem; border-radius: 10px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+        .section-header { background: #004d40; color: white; padding: 1rem 1.5rem; font-size: 1.3rem; font-weight: 600; }
+        .exercise { padding: 1.5rem; border-bottom: 1px solid #eee; }
+        .exercise:last-child { border-bottom: none; }
+        .exercise h3 { color: #004d40; margin-bottom: 0.7rem; font-size: 1.2rem; }
+        pre { background: #f8f9fa; padding: 1rem; border-radius: 6px; overflow-x: auto; border: 1px solid #ddd; margin: 1rem 0; }
+        code { font-family: 'Courier New', monospace; font-size: 0.9rem; }
+        .preview { margin-top: 1rem; border: 1px solid #ccc; border-radius: 6px; overflow: hidden; height: 280px; }
+        .preview iframe { width: 100%; height: 100%; border: none; }
+        .note { background: #e0f2f1; padding: 0.8rem; border-left: 4px solid #004d40; margin: 1rem 0; font-size: 0.9rem; }
+        footer { background: #004d40; color: #e0f2f1; text-align: center; padding: 1.5rem; font-size: 0.9rem; }
+        
+        /* Estilos del Botón "Volver Arriba" */
+        #backToTop {
+            display: none; 
+            position: fixed;
+            bottom: 20px;
+            right: 30px;
+            z-index: 99;
+            border: none;
+            outline: none;
+            background-color: #00796b;
+            color: white;
+            cursor: pointer;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 18px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            transition: opacity 0.3s;
+        }
+
+        #backToTop:hover {
+            background-color: #004d40;
+        }
+
+        /* Estilo para los títulos del nuevo menú */
+        .main-menu { font-weight: bold; }
+        
+        /* Estilos del botón de presentación */
+        .btn-presentation {
+            display: inline-block;
+            padding: 10px 20px;
+            margin-top: 10px;
+            background-color: #00796b;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+        .btn-presentation:hover {
+            background-color: #004d40;
+        }
+        
+        /* Estilos para la Conclusión Personal */
+        .conclusion-section {
+            background: #ffffff;
+            border: 1px solid #ddd;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            margin-bottom: 2rem;
+        }
+        .conclusion-section h2 {
+            color: #d84315; /* Un color destacado para el título */
+            border-bottom: 2px solid #d84315;
+            padding-bottom: 10px;
+            margin-bottom: 1.5rem;
+            font-size: 1.6rem;
+            text-align: center;
+        }
+        .conclusion-section p {
+            font-size: 1.1rem;
+            text-align: justify;
+        }
+
+
+        @media (max-width: 768px) {
+            nav ul { flex-direction: column; align-items: center; }
+            header h1 { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Portafolio - Ejercicios Resueltos</h1>
+        <p>HTML, CSS & JavaScript | Universidad Tecnológica de Aguascalientes</p>
+        <p>Axel Kristoff Vargas Ortiz | Docente: Carlos Fernando Ovalle García</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#js">JavaScript (2-30)</a></li>
+            <li><a href="#css-1ra">CSS (1ra P.)</a></li>
+            <li><a href="#css-2da">CSS (2da P.)</a></li>
+            <li><a href="#html-tablas">HTML (Tablas)</a></li>
+            <li><a href="#html-formularios">HTML (Forms)</a></li>
+            <li><a href="#html-avanzado">HTML/CSS (Avan.)</a></li>
+            <li><a href="#tabla-html">Tabla Periódica</a></li>
+            <li><a href="#presentaciones-compas">Presentaciones Compañeros</a></li>
+            <li><a href="#proyecto-final">Proyecto Final</a></li>
+            <li><a href="#conclusion">Conclusión</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+
+        <div class="section" id="js">
+            <div class="section-header">JavaScript - Ejercicios Temas 2 al 30</div>
+            <div class="exercise">
+                <h3>Tema 2 - Problema 1: ¿Qué es JavaScript?</h3>
+                <p>Mostrar nombre y edad en una página HTML.</p>
+                <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;&lt;body&gt;
+&lt;script&gt;
+  document.write("Axel Kristoff Vargas Ortiz&lt;br&gt;Edad: 20");
+&lt;/script&gt;
+&lt;/body&gt;&lt;/html&gt;</code></pre>
+                <div class="preview">
+                    <iframe srcdoc='
+                    <script>document.write("Axel Kristoff Vargas Ortiz<br>Edad: 20");</script>'>
+                    </iframe>
+                </div>
+            </div>
+
+            <div class="exercise">
+                <h3>Tema 3 - Problema 1: Variables</h3>
+                <p>Definir e imprimir nombre y sueldo.</p>
+                <pre><code>&lt;script&gt;
+let nombre = "Ana", sueldo = 5000;
+document.write(nombre + "&lt;br&gt;" + sueldo);
+&lt;/script&gt;</code></pre>
+                <div class="preview">
+                    <iframe srcdoc='
+                    <script>let nombre="Ana", sueldo=5000;document.write(nombre+"<br>"+sueldo);</script>'>
+                    </iframe>
+                </div>
+            </div>
+
+            <div class="exercise">
+                <h3>Tema 4 - Problema 1: Entrada por teclado</h3>
+                <p>Capturar nombre y correo, mostrarlos.</p>
+                <pre><code>&lt;script&gt;
+let nombre = prompt("Nombre:"), mail = prompt("Mail:");
+document.write("Nombre: " + nombre + "&lt;br&gt;Mail: " + mail);
+&lt;/script&gt;</code></pre>
+            </div>
+
+            <div class="exercise">
+                <h3>Tema 5 - Problema 1: Perímetro cuadrado</h3>
+                <p>Calcular perímetro (lado × 4).</p>
+                <pre><code>&lt;script&gt;
+let lado = parseFloat(prompt("Lado del cuadrado:"));
+document.write("Perímetro: " + (lado * 4));
+&lt;/script&gt;</code></pre>
+            </div>
+
+            <div class="exercise">
+                <h3>Tema 5 - Problema 2: Suma de 4 números</h3>
+                <p>Ingresar 4 números, calcular suma.</p>
+                <pre><code>&lt;script&gt;
+let n1 = parseFloat(prompt("Número 1:")), 
+    n2 = parseFloat(prompt("Número 2:")), 
+    n3 = parseFloat(prompt("Número 3:")), 
+    n4 = parseFloat(prompt("Número 4:"));
+document.write("Suma: " + (n1 + n2 + n3 + n4));
+&lt;/script&gt;</code></pre>
+            </div>
+
+            <div class="exercise">
+                <h3>Tema 5 - Problema 3: Suma y producto</h3>
+                <p>Calcular suma y producto de dos números.</p>
+                <pre><code>&lt;script&gt;
+let a = parseFloat(prompt("Primer número:")), b = parseFloat(prompt("Segundo número:"));
+document.write("Suma: " + (a + b) + "&lt;br&gt;Producto: " + (a * b));
+&lt;/script&gt;</code></pre>
+            </div>
+
+            <div class="exercise">
+                <h3>Tema 5 - Problema 4: Precio con descuento</h3>
+                <p>Ingresar precio y cantidad, aplicar 11% descuento si total > 2.7.</p>
+                <pre><code>&lt;script&gt;
+let precio = parseFloat(prompt("Precio del artículo:")), 
+    cantidad = parseInt(prompt("Cantidad:"));
+let total = precio * cantidad;
+if (total > 2.7) total *= 0.89;
+document.write("Total a pagar: " + total.toFixed(2));
+&lt;/script&gt;</code></pre>
+            </div>
+
+            <div class="exercise">
+                <h3>Tema 30 - Problema 1: Formulario completo</h3>
+                <p>Recopilar nombre, email y comentarios.</p>
+                <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;&lt;body&gt;
+&lt;form&gt;
+  Nombre: &lt;input type="text" id="n"&gt;&lt;br&gt;
+  Email: &lt;input type="email" id="m"&gt;&lt;br&gt;
+  Comentarios: &lt;textarea id="c"&gt;&lt;/textarea&gt;&lt;br&gt;
+  &lt;button type="button" onclick="enviar()"&gt;Enviar&lt;/button&gt;
+&lt;/form&gt;
+&lt;script&gt;
+function enviar() {
+  let n = document.getElementById("n").value;
+  let m = document.getElementById("m").value;
+  let c = document.getElementById("c").value;
+  alert("Nombre: "+n+"\\nEmail: "+m+"\\nComentarios: "+c);
+}
+&lt;/script&gt;
+&lt;/body&gt;&lt;/html&gt;</code></pre>
+            </div>
+
+        </div>
+
+        <div class="section" id="css-1ra">
+            <div class="section-header">Tutorial CSS - 1ra Parte (Todos los ejercicios)</div>
+            <div class="exercise"><h3>Problema 1: Selectores de tipo</h3><pre><code>&lt;style&gt;
+h1 {color: navy;}
+p {font-size: 16px; color: #555;}
+&lt;/style&gt;</code></pre></div>
+            <div class="exercise"><h3>Problema 2: Estilos inline</h3><pre><code>&lt;h1 style="color:#0000ff; background:#ffff00;"&gt;Título H1&lt;/h1&gt;</code></pre></div>
+            <div class="exercise"><h3>Problema 3: Estilos internos</h3><pre><code>&lt;style&gt;
+h1 {color:white;background:black;}
+h2 {color:black;background:#f0f0f0;}
+&lt;/style&gt;</code></pre></div>
+            <div class="exercise"><h3>Problema 4: Fuentes</h3><p>Establecer tamaño y familia de fuente.</p><pre><code>&lt;style&gt;
+h1 {font-size:40px;font-family:Arial;}
+h2 {font-size:30px;font-family:"Arial Black";}
+&lt;/style&gt;</code></pre></div>
+            <div class="exercise"><h3>Problema 5: Agrupación</h3><pre><code>&lt;style&gt;
+p, h6 {font-family:Verdana;color:#333;font-size:14px;}
+&lt;/style&gt;</code></pre></div>
+            <div class="exercise"><h3>Problema 6: Múltiples reglas</h3><pre><code>&lt;style&gt;
+p, h6 {font-size:12px;}
+h6 {color:blue;}
+p {color:#aaaaaa;}
+&lt;/style&gt;</code></pre></div>
+            <div class="exercise"><h3>Problema 7: Texto</h3><pre><code>&lt;style&gt;
+p {color:green;text-align:center;}
+&lt;/style&gt;</code></pre></div>
+            <div class="exercise"><h3>Problema 8: Estados de enlace</h3><pre><code>&lt;style&gt;
+a:link {color:blue;}
+a:visited {color:purple;}
+a:hover {color:red;}
+a:active {color:yellow;}
+&lt;/style&gt;</code></pre></div>
+            <div class="exercise"><h3>Problema 9: list-style-type</h3><pre><code>&lt;style&gt;
+ul {list-style-type: square;}
+ol {list-style-type: upper-roman;}
+&lt;/style&gt;</code></pre></div>
+            <div class="exercise"><h3>Problema 10: border en imágenes</h3><pre><code>&lt;style&gt;
+img {border: 5px solid #ccc; border-radius: 10px;}
+&lt;/style&gt;</code></pre></div>
+            <div class="exercise"><h3>Problema 11: CSS externo</h3><pre><code>&lt;link rel="stylesheet" href="estilos.css"&gt;</code></pre></div>
+            <div class="exercise"><h3>Problema 12: Clases</h3><pre><code>.subrayado {text-decoration: underline;}</code></pre></div>
+            <div class="exercise"><h3>Problema 13: Selector ID</h3><pre><code>#encabezado {background: #333; color: white;}</code></pre></div>
+            <div class="exercise"><h3>Problema 14: Bordes</h3><pre><code>h1 {border: 2px solid blue;}</code></pre></div>
+            <div class="exercise"><h3>Problema 15: padding</h3><pre><code>.caja {padding: 20px;}</code></pre></div>
+            <div class="exercise"><h3>Problema 16: margin</h3><pre><code>.caja {margin: 10px auto;}</code></pre></div>
+            <div class="exercise"><h3>Problema 17: box-sizing</h3><pre><code>* {box-sizing: border-box;}</code></pre></div>
+            <div class="exercise"><h3>Problema 18: display inline-block</h3><pre><code>.boton {display: inline-block; padding: 10px 20px;}</code></pre></div>
+            <div class="exercise"><h3>Problema 19: float</h3><pre><code>.izq {float: left;} .der {float: right;}</code></pre></div>
+            <div class="exercise"><h3>Problema 20: font shorthand</h3><pre><code>h1 {font: bold 30px Arial;}</code></pre></div>
+        </div>
+
+        <div class="section" id="css-2da">
+            <div class="section-header">Tutorial CSS - 2da Parte (Todos los ejercicios)</div>
+            <div class="exercise"><h3>Problema 21: border-top/bottom</h3><pre><code>h1,h2,h3 {border-top:2px solid #333; border-bottom:2px solid #333;}</code></pre></div>
+            <div class="exercise"><h3>Problema 22: Fondo</h3><pre><code>body {background-color: #f0f0f0;}</code></pre></div>
+            <div class="exercise"><h3>Problema 23: Imagen de fondo</h3><pre><code>body {background-image: url('fondo.jpg');}</code></pre></div>
+            <div class="exercise"><h3>Problema 24: Transparencia</h3><pre><code>.transparente {opacity: 0.7;}</code></pre></div>
+            <div class="exercise"><h3>Problema 25: Selector universal *</h3><pre><code>* {margin:0; padding:0;}</code></pre></div>
+            <div class="exercise"><h3>Problema 26: Primer hijo</h3><pre><code>p:first-child {color: red;}</code></pre></div>
+            <div class="exercise"><h3>Problema 27: Fila par</h3><pre><code>tr:nth-child(even) {background: #f9f9f9;}</code></pre></div>
+            <div class="exercise"><h3>Problema 28: position</h3><pre><code>.fijo {position: fixed; top: 0;}</code></pre></div>
+            <div class="exercise"><h3>Problema 29: z-index</h3><pre><code>.capa1 {z-index: 10;} .capa2 {z-index: 5;}</code></pre></div>
+            <div class="exercise"><h3>Problema 30: width y text-align</h3><pre><code>.parrafo {width: 300px; text-align: justify;}</code></pre></div>
+            <div class="exercise"><h3>Problema 31: overflow</h3><pre><code>.caja {height: 100px; overflow: auto;}</code></pre></div>
+            <div class="exercise"><h3>Problema 32: cursor</h3><pre><code>a {cursor: pointer;}</code></pre></div>
+            <div class="exercise"><h3>Problema 33: Transición</h3><pre><code>.btn {transition: background 0.3s;}</code></pre></div>
+            <div class="exercise"><h3>Problema 34: Transformar</h3><pre><code>.rotar:hover {transform: rotate(10deg);}</code></pre></div>
+            <div class="exercise"><h3>Problema 35: display: flex</h3><pre><code>.contenedor {display: flex; justify-content: space-between;}</code></pre></div>
+            <div class="exercise"><h3>Problema 36: display: grid</h3><pre><code>.grid {display: grid; grid-template-columns: 1fr 1fr 1fr;}</code></pre></div>
+            <div class="exercise"><h3>Problema 37: Responsive</h3><pre><code>@media (max-width: 600px) {.col {width: 100%;}}</code></pre></div>
+            <div class="exercise"><h3>Problema 38: --variable</h3><pre><code>:root {--color-principal: #004d40;}
+.btn {background: var(--color-principal);}</code></pre></div>
+            <div class="exercise"><h3>Problema 39: calc()</h3><pre><code>.ancho {width: calc(100% - 40px);}</code></pre></div>
+            <div class="exercise"><h3>Problema 59: column-count responsive</h3><pre><code>@media (min-width:1200px) {.container {column-count:3;}}</code></pre></div>
+        </div>
+
+        <div class="section" id="html-tablas">
+            <div class="section-header">HTML - Ejercicios de Tablas</div>
+            <div class="exercise"><h3>Tabla básica 3x3</h3><pre><code>&lt;table border="1"&gt;
+  &lt;tr&gt;&lt;th&gt;Col1&lt;/th&gt;&lt;th&gt;Col2&lt;/th&gt;&lt;th&gt;Col3&lt;/th&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;1&lt;/td&gt;&lt;td&gt;2&lt;/td&gt;&lt;td&gt;3&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;4&lt;/td&gt;&lt;td&gt;5&lt;/td&gt;&lt;td&gt;6&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;</code></pre></div>
+            <div class="exercise"><h3>Tabla con colspan/rowspan</h3><pre><code>&lt;table border="1"&gt;
+  &lt;tr&gt;&lt;th colspan="2"&gt;Encabezado&lt;/th&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td rowspan="2"&gt;Izq&lt;/td&gt;&lt;td&gt;Der1&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;Der2&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;</code></pre></div>
+            <div class="exercise"><h3>Tabla con caption</h3><pre><code>&lt;table border="1"&gt;
+  &lt;caption&gt;Estudiantes&lt;/caption&gt;
+  &lt;tr&gt;&lt;th&gt;Nombre&lt;/th&gt;&lt;th&gt;Edad&lt;/th&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;Ana&lt;/td&gt;&lt;td&gt;20&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;</code></pre></div>
+        </div>
+
+        <div class="section" id="html-formularios">
+            <div class="section-header">HTML - Ejercicios de Formularios</div>
+            <div class="exercise"><h3>Formulario básico</h3><pre><code>&lt;form action="enviar.php" method="post"&gt;
+  &lt;label&gt;Nombre: &lt;input type="text" name="nombre"&gt;&lt;/label&gt;&lt;br&gt;
+  &lt;label&gt;Email: &lt;input type="email" name="email"&gt;&lt;/label&gt;&lt;br&gt;
+  &lt;input type="submit" value="Enviar"&gt;
+&lt;/form&gt;</code></pre></div>
+            <div class="exercise"><h3>Radio buttons</h3><pre><code>&lt;p&gt;Género:&lt;/p&gt;
+&lt;input type="radio" name="gen" value="m"&gt; Masculino
+&lt;input type="radio" name="gen" value="f"&gt; Femenino</code></pre></div>
+            <div class="exercise"><h3>Select con options</h3><pre><code>&lt;select name="ciudad"&gt;
+  &lt;option value="ags"&gt;Aguascalientes&lt;/option&gt;
+  &lt;option value="gdl"&gt;Guadalajara&lt;/option&gt;
+&lt;/select&gt;</code></pre></div>
+            <div class="exercise"><h3>Textarea</h3><pre><code>&lt;textarea name="comentarios" rows="4" cols="50"&gt;&lt;/textarea&gt;</code></pre></div>
+        </div>
+
+        <div class="section" id="html-avanzado">
+            <div class="section-header">HTML/CSS Avanzado - Ejercicios</div>
+            <div class="exercise"><h3>Navbar responsive</h3><pre><code>&lt;nav class="navbar"&gt;
+  &lt;div class="logo"&gt;Logo&lt;/div&gt;
+  &lt;ul class="menu"&gt;
+    &lt;li&gt;&lt;a href="#"&gt;Inicio&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="#"&gt;Servicios&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/nav&gt;
+&lt;style&gt;
+.navbar {display: flex; justify-content: space-between;}
+@media (max-width: 768px) {.navbar {flex-direction: column;}}
+&lt;/style&gt;</code></pre></div>
+            <div class="exercise"><h3>Card con hover</h3><pre><code>&lt;div class="card"&gt;
+  &lt;img src="img.jpg"&gt;
+  &lt;h3&gt;Título&lt;/h3&gt;
+  &lt;p&gt;Descripción&lt;/p&gt;
+&lt;/div&gt;
+&lt;style&gt;
+.card {transition: 0.3s; box-shadow: 0 4px 8px rgba(0,0,0,0.1);}
+.card:hover {transform: translateY(-5px); box-shadow: 0 8px 16px rgba(0,0,0,0.2);}
+&lt;/style&gt;</code></pre></div>
+        </div>
+
+        <div class="section" id="tabla-html">
+            <div class="section-header">Tabla Periódica de Etiquetas HTML</div>
+            <div class="exercise">
+                <h3>Proyecto Interactivo - Genially</h3>
+                <div class="preview">
+                    <iframe src="https://view.genially.com/68d5fd88779973c9097c796c/interactive-content-tabla-periodica-de-etiquetas-html" width="100%" height="500" frameborder="0"></iframe>
+                </div>
+                <p style="text-align:center; margin-top:1rem;">
+                    <a href="https://view.genially.com/68d5fd88779973c9097c796c/interactive-content-tabla-periodica-de-etiquetas-html" target="_blank">
+                        Ver en pantalla completa
+                    </a>
+                </p>
+            </div>
+        </div>
+        
+        <div class="section" id="presentaciones-compas">
+            <div class="section-header">👥 Presentaciones de Compañeros</div>
+            
+            <div class="note">
+                **Nota:** El contenido se abre en una nueva pestaña ya que los enlaces de OneDrive no permiten la incrustación directa para su visualización.
+            </div>
+
+            <div class="exercise">
+                <h3>1. Herramientas para publicación de las aplicaciones web</h3>
+                <a href="https://1drv.ms/b/c/952f0d1599f7cda3/EYe5Gvav79pMqw4cjnC-6msBgZtJb_YlYd0d_WvsmoJD5Q?e=sQjXBN" target="_blank" class="btn-presentation">
+                    📄 Ver Presentación (PDF)
+                </a>
+            </div>
+
+            <div class="exercise">
+                <h3>2. Manejo de peticiones web</h3>
+                <a href="https://1drv.ms/b/c/952f0d1599f7cda3/EWiwiH2VCDdJm9sVeWI451cBbcrzx0RGctKy8YhH7UxgdQ?e=qThSeu" target="_blank" class="btn-presentation">
+                    📄 Ver Presentación (PDF)
+                </a>
+            </div>
+
+            <div class="exercise">
+                <h3>3. Manejos de sesiones</h3>
+                <a href="https://1drv.ms/b/c/952f0d1599f7cda3/EXILxfTKjDZIlyMEpQyrRm0BkGb1HV7pBzGcFpinQfSKrw?e=IxrFAr" target="_blank" class="btn-presentation">
+                    📄 Ver Presentación (PDF)
+                </a>
+            </div>
+
+            <div class="exercise">
+                <h3>4. Presentación Plan de Seguridad Informática...</h3>
+                <a href="https://1drv.ms/b/c/952f0d1599f7cda3/EdUtwcpz4vBLoGN4mbaIgrgBdzvAFdJMGyfQCM3FCg_fgA?e=Zc0XqZ" target="_blank" class="btn-presentation">
+                    📄 Ver Presentación (PDF)
+                </a>
+            </div>
+
+            <div class="exercise">
+                <h3>5. Presentation Web</h3>
+                <a href="https://1drv.ms/b/c/952f0d1599f7cda3/ET_OQe6WEZxMt4VBzK4GRTgBxuOkasZ1QXQDBhYtyxdwRg?e=Cyeejm" target="_blank" class="btn-presentation">
+                    📄 Ver Presentación (PDF)
+                </a>
+            </div>
+
+            <div class="exercise">
+                <h3>6. Publicación de aplicaciones web</h3>
+                <a href="https://1drv.ms/b/c/952f0d1599f7cda3/EVszaxN50EVIr0AOwplzNMgBlLaJUw7f-_546fOW7kDAXw?e=GaBu4y" target="_blank" class="btn-presentation">
+                    📄 Ver Presentación (PDF)
+                </a>
+            </div>
+        </div>
+        ---
+        
+        <div class="section" id="proyecto-final">
+            <div class="section-header">🏆 Proyecto Final: Generador de Memes Interactivo</div>
+
+            <div class="exercise">
+                <h3>Descripción y Tecnologías Aplicadas</h3>
+                <p>Aplicación web completa desarrollada para generar memes personalizados. Permite a los usuarios seleccionar plantillas populares o subir sus propias imágenes, y añadir texto superior e inferior con opciones avanzadas de tipografía.</p>
+                <ul>
+                    <li>**HTML5:** Estructura de controles y área de visualización.</li>
+                    <li>**CSS3:** Estilos modernos y responsive.</li>
+                    <li>**JavaScript (Core):** Manejo de eventos, carga de archivos (FileReader).</li>
+                    <li>**API Canvas:** Utilizada para dibujar la imagen, renderizar el texto con borde (stroke) y color (fill), y escalar la imagen dinámicamente.</li>
+                </ul>
+                <div class="note">
+                    **Visualización:** A continuación se simula la demo del proyecto incrustando todo el código fuente dentro del portafolio.
+                </div>
+            </div>
+
+            <div class="exercise">
+                <h3>Visualización del Proyecto (Demo Integrada)</h3>
+                <div class="preview" style="height: 600px;">
+                    <iframe title="Demo del Generador de Memes" width="100%" height="100%" frameborder="0" srcdoc='
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generador de Memes</title>
+    <style>
+        /* CSS Integrado (ProyFin.css) para el iframe */
+        body { font-family: sans-serif; background-color: #f0f0f0; margin: 0; padding: 10px; }
+        .container { max-width: 900px; margin: 0 auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        h1 { text-align: center; color: #333; margin-bottom: 20px; }
+        .main-content { display: flex; gap: 20px; flex-wrap: wrap; }
+        .controls { flex: 1 1 300px; display: flex; flex-direction: column; gap: 15px; }
+        .canvas-container { flex: 1 1 500px; display: flex; justify-content: center; align-items: center; }
+        #memeCanvas { border: 2px solid #004d40; border-radius: 5px; background: #eee; max-width: 100%; height: auto; }
+
+        .section { padding: 10px; border: 1px solid #ddd; border-radius: 5px; }
+        .section-title { font-weight: bold; margin-bottom: 8px; color: #004d40; }
+        .template-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+        .template-img { width: 100%; height: auto; border: 1px solid #ccc; border-radius: 3px; cursor: pointer; transition: transform 0.1s; aspect-ratio: 1 / 1; object-fit: cover; }
+        .template-img:hover, .template-img.active { border-color: #00796b; border-width: 3px; transform: scale(1.05); }
+
+        .input-group label { display: block; margin-bottom: 3px; font-size: 0.9rem; color: #555; }
+        .input-group input[type="text"], .input-group select { width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; }
+        .color-size-group { display: flex; gap: 10px; }
+        .color-size-group .input-group { flex: 1; }
+
+        .buttons { text-align: center; margin-top: 20px; display: flex; justify-content: center; gap: 10px; }
+        .buttons button { padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; transition: background 0.2s; }
+        .btn-primary { background: #004d40; color: white; }
+        .btn-primary:hover { background: #00695c; }
+        .btn-secondary { background: #ccc; color: #333; }
+        .btn-secondary:hover { background: #bbb; }
+        .btn-success { background: #4CAF50; color: white; }
+        .btn-success:hover { background: #45a049; }
+
+        .file-input-wrapper { position: relative; overflow: hidden; display: inline-block; width: 100%; }
+        .file-input-wrapper input[type="file"] { position: absolute; left: 0; top: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
+        .file-input-label { background-color: #00796b; color: white; padding: 10px 15px; border-radius: 5px; cursor: pointer; display: block; text-align: center; }
+        .file-input-label:hover { background-color: #00897b; }
+
+        @media (max-width: 600px) {
+            .main-content { flex-direction: column; }
+            .canvas-container { order: -1; } 
+        }
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>😂 Generador de Memes</h1>
+
+        <div class="main-content">
+            <div class="controls">
+                <div class="section">
+                    <div class="section-title">📸 Plantillas Populares</div>
+                    <div class="template-grid" id="templateGrid"></div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title">⬆️ Subir Tu Imagen</div>
+                    <div class="file-input-wrapper">
+                        <input type="file" id="imageUpload" accept="image/*">
+                        <label for="imageUpload" class="file-input-label">
+                            📁 Seleccionar Imagen
+                        </label>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title">✏️ Texto del Meme</div>
+                    
+                    <div class="input-group">
+                        <label>Texto Superior:</label>
+                        <input type="text" id="topText" placeholder="Texto superior">
+                    </div>
+
+                    <div class="input-group">
+                        <label>Texto Inferior:</label>
+                        <input type="text" id="bottomText" placeholder="Texto inferior">
+                    </div>
+
+                    <div class="color-size-group">
+                        <div class="input-group">
+                            <label>Color de Texto:</label>
+                            <input type="color" id="textColor" value="#ffffff">
+                        </div>
+
+                        <div class="input-group">
+                            <label>Tamaño:</label>
+                            <input type="number" id="fontSize" value="40" min="20" max="100">
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Estilo de Borde:</label>
+                        <select id="strokeStyle">
+                            <option value="black">Negro</option>
+                            <option value="white">Blanco</option>
+                            <option value="none">Sin borde</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="canvas-container">
+                <canvas id="memeCanvas" width="500" height="500"></canvas>
+            </div>
+        </div>
+
+        <div class="buttons">
+            <button class="btn-primary" onclick="generateMeme()">🎨 Generar Meme</button>
+            <button class="btn-secondary" onclick="resetMeme()">🔄 Reiniciar</button>
+            <button class="btn-success" onclick="downloadMeme()">⬇️ Descargar</button>
+        </div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById("memeCanvas");
+        const ctx = canvas.getContext("2d");
+        let currentImage = null;
+
+        // Plantillas de memes populares (URLs de ejemplo)
+        const templates = [
+            "https://i.imgflip.com/30b1gx.jpg", // Drake
+            "https://i.imgflip.com/1bij.jpg",   // Success Kid
+            "https://i.imgflip.com/1g8my4.jpg", // Distracted Boyfriend
+            "https://i.imgflip.com/1ur9b0.jpg", // Surprised Pikachu
+            "https://i.imgflip.com/26am.jpg",   // Disaster Girl
+            "https://i.imgflip.com/23ls.jpg",   // Grumpy Cat
+            "https://i.imgflip.com/1h7in3.jpg", // Hide the Pain Harold
+            "https://i.imgflip.com/9ehk.jpg",   // Batman Slapping Robin
+            "https://i.imgflip.com/2fm6x.jpg"   // Mocking SpongeBob
+        ];
+
+        // Cargar plantillas
+        function loadTemplates() {
+            const grid = document.getElementById("templateGrid");
+            templates.forEach((url, index) => {
+                const img = document.createElement("img");
+                img.src = url;
+                img.className = "template-img";
+                img.onclick = () => selectTemplate(url, img);
+                grid.appendChild(img);
+            });
+        }
+
+        // Seleccionar plantilla
+        function selectTemplate(url, imgElement) {
+            document.querySelectorAll(".template-img").forEach(img => {
+                img.classList.remove("active");
+            });
+            imgElement.classList.add("active");
+            
+            const img = new Image();
+            img.crossOrigin = "anonymous";
+            img.onload = () => {
+                currentImage = img;
+                generateMeme();
+            };
+            img.src = url;
+        }
+
+        // Subir imagen personalizada
+        document.getElementById("imageUpload").addEventListener("change", (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        currentImage = img;
+                        generateMeme();
+                        document.querySelectorAll(".template-img").forEach(img => {
+                            img.classList.remove("active");
+                        });
+                    };
+                    img.src = event.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Generar meme en tiempo real
+        ["topText", "bottomText", "textColor", "fontSize", "strokeStyle"].forEach(id => {
+            document.getElementById(id).addEventListener("input", generateMeme);
+        });
+
+        function generateMeme() {
+            if (!currentImage) return;
+
+            // Ajustar canvas al tamaño de la imagen
+            const maxWidth = 500;
+            const maxHeight = 500;
+            let width = currentImage.width;
+            let height = currentImage.height;
+
+            if (width > height) {
+                if (width > maxWidth) {
+                    height = (height * maxWidth) / width;
+                    width = maxWidth;
+                }
+            } else {
+                if (height > maxHeight) {
+                    width = (width * maxHeight) / height;
+                    height = maxHeight;
+                }
+            }
+            if (width > maxWidth) { 
+                 height = (height * maxWidth) / width;
+                 width = maxWidth;
+            }
+
+
+            canvas.width = width;
+            canvas.height = height;
+
+            // Dibujar imagen
+            ctx.drawImage(currentImage, 0, 0, width, height);
+
+            // Configurar texto
+            const topText = document.getElementById("topText").value.toUpperCase();
+            const bottomText = document.getElementById("bottomText").value.toUpperCase();
+            const textColor = document.getElementById("textColor").value;
+            const fontSize = document.getElementById("fontSize").value;
+            const strokeStyle = document.getElementById("strokeStyle").value;
+
+            ctx.font = \`bold \${fontSize}px Impact, Arial Black, sans-serif\`;
+            ctx.textAlign = "center";
+            ctx.fillStyle = textColor;
+            ctx.strokeStyle = strokeStyle === "none" ? "transparent" : strokeStyle;
+            ctx.lineWidth = strokeStyle === "none" ? 0 : Math.max(3, fontSize * 0.08); 
+
+            // Dibujar texto superior
+            if (topText) {
+                ctx.strokeText(topText, width / 2, parseInt(fontSize) + 20);
+                ctx.fillText(topText, width / 2, parseInt(fontSize) + 20);
+            }
+
+            // Dibujar texto inferior
+            if (bottomText) {
+                ctx.strokeText(bottomText, width / 2, height - 20);
+                ctx.fillText(bottomText, width / 2, height - 20);
+            }
+        }
+
+        function resetMeme() {
+            document.getElementById("topText").value = "";
+            document.getElementById("bottomText").value = "";
+            document.getElementById("textColor").value = "#ffffff";
+            document.getElementById("fontSize").value = "40";
+            document.getElementById("strokeStyle").value = "black";
+            document.getElementById("imageUpload").value = "";
+            document.querySelectorAll(".template-img").forEach(img => {
+                img.classList.remove("active");
+            });
+            currentImage = null;
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+
+        function downloadMeme() {
+            if (!currentImage) {
+                alert("⚠️ Primero selecciona o sube una imagen");
+                return;
+            }
+
+            const link = document.createElement("a");
+            link.download = "mi-meme.png";
+            link.href = canvas.toDataURL();
+            link.click();
+        }
+
+        // Cargar plantillas al iniciar
+        loadTemplates();
+    </script>
+</body>
+</html>
+'></iframe>
+                </div>
+            </div>
+
+            <div class="exercise">
+                <h3>Fragmento de Código Clave (Función de Dibujo en Canvas)</h3>
+                <p>La función principal de JavaScript encargada de dibujar la imagen y los textos en el canvas, ajustando el estilo (color, tamaño, borde):</p>
+                <pre><code>// Fragmento de la función generateMeme()
+function generateMeme() {
+    if (!currentImage) return;
+
+    // ... (código de ajuste de dimensiones del canvas y dibujo de imagen) ...
+
+    const topText = document.getElementById('topText').value.toUpperCase();
+    // ... (otras variables de texto y estilo) ...
+
+    ctx.font = \`bold \${fontSize}px Impact, Arial Black, sans-serif\`;
+    ctx.textAlign = 'center';
+    ctx.fillStyle = textColor;
+    
+    // Configuración de borde (Stroke)
+    ctx.strokeStyle = strokeStyle === 'none' ? 'transparent' : strokeStyle;
+    ctx.lineWidth = strokeStyle === 'none' ? 0 : Math.max(3, fontSize * 0.08);
+
+    // Dibujar texto superior e inferior con borde (efecto de meme)
+    if (topText) {
+        ctx.strokeText(topText, width / 2, parseInt(fontSize) + 20);
+        ctx.fillText(topText, width / 2, parseInt(fontSize) + 20);
+    }
+    // ... (dibujo de texto inferior) ...
+}</code></pre>
+            </div>
+        </div>
+        
+        <div class="conclusion-section" id="conclusion">
+            <h2>✍️ Conclusión Personal sobre el Módulo</h2>
+            <p>Este portafolio representa un recorrido completo por los fundamentos del desarrollo web con **HTML5, CSS3 y JavaScript**. A lo largo del curso, la asimilación de conceptos clave —desde la estructuración semántica de documentos (HTML), hasta la aplicación de estilos avanzados y responsive (CSS), y el manejo de la interactividad del lado del cliente (JavaScript)— ha sido fundamental.</p>
+            <p>La realización de ejercicios detallados y, especialmente, el desarrollo del **Generador de Memes** como proyecto final, ha permitido consolidar la teoría en una aplicación funcional. Este proyecto demostró la utilidad práctica de la **API Canvas** de HTML5 para la manipulación dinámica de imágenes y texto, un aspecto crucial en el desarrollo de aplicaciones web ricas en contenido visual. La experiencia adquirida en este módulo sienta una base sólida para futuros desafíos en el desarrollo de aplicaciones web más complejas.</p>
+        </div>
+        </div>
+
+    <button onclick="topFunction()" id="backToTop" title="Volver al inicio">🔝</button>
+
+    <footer>
+        <p>© 2025 Axel Kristoff Vargas Ortiz | UTA - Aplicaciones Web | Aguascalientes, Ags. a 5 de diciembre del 2025</p>
+    </footer>
+
+    <script>
+        // Lógica para el botón de "Volver Arriba"
+        let mybutton = document.getElementById("backToTop");
+        
+        // Cuando el usuario hace scroll de 20px, muestra el botón
+        window.onscroll = function() {scrollFunction()};
+        
+        function scrollFunction() {
+          if (document.body.scrollTop > 400 || document.documentElement.scrollTop > 400) {
+            mybutton.style.display = "block";
+          } else {
+            mybutton.style.display = "none";
+          }
+        }
+        
+        // Cuando el usuario da click, scroll a la parte superior
+        function topFunction() {
+          document.body.scrollTop = 0; // Para Safari
+          document.documentElement.scrollTop = 0; // Para Chrome, Firefox, IE and Opera
+        }
+    </script>
+</body>
+</html>
